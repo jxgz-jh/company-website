@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赣州佳豪新技术有限公司 - 专业IT解决方案供应商</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: #2c3e50;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Hero区域 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 150px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            color: #fff;
+            background: #3498db;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        /* 通用section样式 */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        /* 服务区域 */
+        .services {
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .service-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 关于我们 */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: #3498db;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 产品展示 */
+        .products {
+            background: #f8f9fa;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 联系我们 */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: #fff;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">赣州佳豪新技术有限公司</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#services">服务</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#products">产品</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero" id="home">
+        <h1>引领未来科技发展</h1>
+        <p>专注于为客户提供专业的IT服务和技术支持</p>
+        <a href="#contact" class="btn">立即咨询</a>
+    </section>
+
+    <!-- 服务区域 -->
+    <section class="services" id="services">
+        <h2>我们的服务</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">💻</div>
+                <h3>软件开发</h3>
+                <p>定制化软件开发解决方案</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">☁️</div>
+                <h3>云服务</h3>
+                <p>提供安全可靠的云服务，助力企业上云</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔒</div>
+                <h3>网络安全</h3>
+                <p>全方位网络安全解决方案，保护数据安全</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🎯</div>
+                <h3>系统集成</h3>
+                <p>提供安防弱电信息化集成业务</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔧</div>
+                <h3>LED屏业务</h3>
+                <p>LED销售、设计、安装、服务支持，打造优质音视频解决方案</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🤖</div>
+                <h3>人工智能</h3>
+                <p>AI解决方案，智能化企业业务流程</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about">
+        <h2>关于我们</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>赣州佳豪新技术有限公司成立于2018年，从传统闭路电视监控系统为主的弱电系统工程技术（设计、安装、调试）型企业，发展为专业从事电子产品、计算机软硬件、网络设备、安防产品的技术研究、技术开发、技术咨询于一体的科技型公司。</p>
+                <p>公司现有业务涉及：LED大屏系统、视频监控系统、门禁考勤系统、电子巡更系统、楼宇对讲系统、电梯控制系统、公共广播系统、停车场系统、综合布线系统、视频会议系统、机房环境监控系统等系统工程的设计与工程施工。</p>
+                <p>在当今激烈的市场竞争中，作为专业系统集成公司，凭借综合的技术实力和优质的服务，以及积极主动的合作精神赢得了客户和服务商的好评。</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-item">
+                    <h4>20+</h4>
+                    <p>年行业经验</p>
+                </div>
+                <div class="stat-item">
+                    <h4>500+</h4>
+                    <p>服务客户</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100+</h4>
+                    <p>专业服务</p>
+                </div>
+                <div class="stat-item">
+                    <h4>98%</h4>
+                    <p>客户满意</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section class="products" id="products">
+        <h2>我们的产品</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🏢</div>
+                <div class="product-info">
+                    <h3>企业管理系统</h3>
+                    <p>一体化企业管理解决方案，提升运营效率</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🛒</div>
+                <div class="product-info">
+                    <h3>电商平台</h3>
+                    <p>功能完善的电商解决方案，助力线上销售</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🔐</a></div>
+                <div class="product-info">
+                    <h3>安全防护系统</h3>
+                    <p>企业级安全防护，保障系统稳定运行</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact">
+        <h2>联系我们</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>联系方式</h3>
+                <p>📍 地址：江西省赣州市章贡区</p>
+                <p>📞 电话：137-2525-8115</p>
+                <p>✉️ 邮箱：15739320@qq.com</p>
+                <p>🕐 工作时间：周一至周五 9:00-18:00</p>
+                
+                <h3 style="margin-top: 2rem;">关注我们</h3>
+                <p>微信公众号：赣州佳豪</p>
+                <p>微博：@赣州佳豪</p>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" placeholder="请输入您的邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label>电话</label>
+                        <input type="tel" placeholder="请输入您的电话">
+                    </div>
+                    <div class="form-group">
+                        <label>留言内容</label>
+                        <textarea placeholder="请输入您的留言内容"></textarea>
+                    </div>
+                    <button type="submit" class="btn">提交留言</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 科技创新有限公司 版权所有</p>
+            <div class="footer-links">
+                <a href="#home">首页</a>
+                <a href="#services">服务</a>
+                <a href="#about">关于我们</a>
+                <a href="#products">产品</a>
+                <a href="#contact">联系我们</a>
+            </div>
+            <p>京ICP备12345678号</p>
+        </div>
+    </footer>
+</body>
+</html>
